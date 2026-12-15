@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-emi
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.emiissuancegovernance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-emi")
+  (:iri-base "https://itonami.cloud/ns/emi-issuance-governance#")
+
+  (class :emi-issuance-governance/EmoneyIssuance
+    (:extends [:kotoba/Resource])
+    (:implements [:emi-issuance-governance/DomainGovernedArtifact])
+    (:primary-key :emi-issuance-governance/issuanceId)
+    (:required [:emi-issuance-governance/issuanceId :emi-issuance-governance/amount :emi-issuance-governance/currencyCode :emi-issuance-governance/issuanceTimestamp :emi-issuance-governance/reserveRatio :emi-issuance-governance/governorApproved :emi-issuance-governance/operatorId])
+    (:invariant "No issuance may proceed without a governorApproved=true verdict from the EMIGovernor; reserveRatio must never fall below the regulatory mini")
+    (:meaning "Supervised governance actor that validates every e-money issuance against jurisdictional reserve ratios and safeguarding requirements before"))
+
+  (class :emi-issuance-governance/WalletCustody
+    (:extends [:kotoba/Resource])
+    (:implements [:emi-issuance-governance/DomainGovernedArtifact])
+    (:primary-key :emi-issuance-governance/walletId)
+    (:required [:emi-issuance-governance/walletId :emi-issuance-governance/balance :emi-issuance-governance/safeguardingStatus :emi-issuance-governance/openedAt :emi-issuance-governance/isActive :emi-issuance-governance/custodianEntity :emi-issuance-governance/issuanceId])
+    (:invariant "Advisor output is advisory only; final compliance determination rests with the EMIGovernor. The advisor must never directly mutate custody o")
+    (:meaning "LLM advisor that drafts per-jurisdiction evidence checklists and normalizes wallet/balance custody data for governor review."))
+
+  (class :emi-issuance-governance/RegulatoryCompliance
+    (:extends [:kotoba/Resource])
+    (:implements [:emi-issuance-governance/DomainGovernedArtifact])
+    (:primary-key :emi-issuance-governance/complianceId)
+    (:required [:emi-issuance-governance/complianceId :emi-issuance-governance/jurisdiction :emi-issuance-governance/checklistVersion :emi-issuance-governance/passedAt :emi-issuance-governance/isCompliant :emi-issuance-governance/riskScore :emi-issuance-governance/issuanceId])
+    (:invariant "Every phase transition must produce a checkpointId; if an interrupt occurs, the graph must resume from the last valid checkpoint without dat")
+    (:meaning "Langgraph StateGraph runtime managing the supervised superstep loop with interrupt handling and in-memory checkpoint recovery."))
+
+  (class :emi-issuance-governance/ActorPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:emi-issuance-governance/DomainGovernedArtifact])
+    (:primary-key :emi-issuance-governance/phaseId)
+    (:required [:emi-issuance-governance/phaseId :emi-issuance-governance/phaseName :emi-issuance-governance/enteredAt :emi-issuance-governance/completedAt :emi-issuance-governance/interruptCount :emi-issuance-governance/checkpointId :emi-issuance-governance/complianceId])
+    (:invariant "Entries are append-only and immutable once sealed; no entry may be modified or deleted after immutable=true is set.")
+    (:meaning "Immutable append-only ledger recording all governed actions, governor verdicts, and actor lifecycle events for regulatory transparency."))
+
+  (class :emi-issuance-governance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:emi-issuance-governance/DomainGovernedArtifact])
+    (:primary-key :emi-issuance-governance/entryId)
+    (:required [:emi-issuance-governance/entryId :emi-issuance-governance/actionType :emi-issuance-governance/recordedAt :emi-issuance-governance/actorId :emi-issuance-governance/governorVerdict :emi-issuance-governance/immutable :emi-issuance-governance/phaseId])
+    (:invariant "An operator must hold a valid licenseNumber and be marked isAuthorized=true before any issuance or custody action is permitted under their i")
+    (:meaning "Registry of qualified, licensed operators authorized to fork, deploy, run, improve, and sell the EMI business blueprint."))
+
+  (class :emi-issuance-governance/OperatorRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:emi-issuance-governance/DomainGovernedArtifact])
+    (:primary-key :emi-issuance-governance/operatorId)
+    (:required [:emi-issuance-governance/operatorId :emi-issuance-governance/licenseNumber :emi-issuance-governance/registeredAt :emi-issuance-governance/deploymentRegion :emi-issuance-governance/isAuthorized :emi-issuance-governance/blueprintVersion])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A registry entry for a qualified, licensed operator authorized to fork, deploy, and run the EMI business blueprint."))
+
+  (relation :emi-issuance-governance/issuanceToWallet
+    (:from :emi-issuance-governance/EmoneyIssuance)
+    (:to :emi-issuance-governance/WalletCustody)
+    (:foreign-key :emi-issuance-governance/issuanceId))
+
+  (relation :emi-issuance-governance/issuanceToCompliance
+    (:from :emi-issuance-governance/EmoneyIssuance)
+    (:to :emi-issuance-governance/RegulatoryCompliance)
+    (:foreign-key :emi-issuance-governance/issuanceId))
+
+  (relation :emi-issuance-governance/phaseToAudit
+    (:from :emi-issuance-governance/ActorPhase)
+    (:to :emi-issuance-governance/AuditLedgerEntry)
+    (:foreign-key :emi-issuance-governance/phaseId))
+
+  (relation :emi-issuance-governance/operatorToIssuance
+    (:from :emi-issuance-governance/OperatorRegistry)
+    (:to :emi-issuance-governance/EmoneyIssuance)
+    (:foreign-key :emi-issuance-governance/operatorId))
+
+  (relation :emi-issuance-governance/complianceToPhase
+    (:from :emi-issuance-governance/RegulatoryCompliance)
+    (:to :emi-issuance-governance/ActorPhase)
+    (:foreign-key :emi-issuance-governance/complianceId))
+
+  (action :emi-issuance-governance/issue-e-money
+    (:target :emi-issuance-governance/EmoneyIssuance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiate a new e-money issuance event through the EMI-LLM actor pipeline, subject to EMIGovernor approval and reserve ratio validation."))
+
+  (action :emi-issuance-governance/open-wallet-custody
+    (:target :emi-issuance-governance/WalletCustody)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new e-money wallet custody account with safeguarding classification and assign it to a licensed custodian entity."))
+
+  (action :emi-issuance-governance/run-compliance-check
+    (:target :emi-issuance-governance/RegulatoryCompliance)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute a jurisdictional compliance checkpoint using the LLM advisor to draft and validate the evidence checklist."))
+
+  (action :emi-issuance-governance/advance-actor-phase
+    (:target :emi-issuance-governance/ActorPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the langgraph StateGraph actor to the next supervised superstep, creating an in-memory checkpoint for recovery."))
+
+  (action :emi-issuance-governance/append-audit-entry
+    (:target :emi-issuance-governance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an immutable append-only entry in the audit ledger capturing the governed action, actor identity, and governor verdict."))
+
+  (action :emi-issuance-governance/register-operator
+    (:target :emi-issuance-governance/OperatorRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a qualified, licensed operator in the registry to authorize them to fork, deploy, and run the EMI business blueprint."))
+
+)
