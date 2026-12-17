@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,330 +34,327 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-emi under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.BunruiTaikeiScheme",
+  displayName: "Bunrui Taikei Scheme",
+  pluralDisplayName: "Bunrui Taikei Schemes",
+  primaryKeyPropertyApiName: "schemeId",
+  titlePropertyApiName: "schemeId",
+  properties: [
+    { apiName: "schemeId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objEmoneyIssuance = defineObject({
-  apiName: "EmoneyIssuance",
-  displayName: "E-Money Issuance Record",
-  pluralDisplayName: "E-Money Issuance Records",
-  description: "A single e-money issuance event tracked through the EMI-LLM actor pipeline, representing the creation of digital monetary units backed by fiat reserves.",
-  primaryKeyPropertyApiName: "issuanceId",
-  titlePropertyApiName: "issuanceId",
+export const objEmiSchemeEntry = defineObject({
+  apiName: "EmiSchemeEntry",
+  displayName: "EMI Scheme Entry",
+  pluralDisplayName: "EMI Scheme Entrys",
+  description: "Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (EMI).",
+  primaryKeyPropertyApiName: "schemeEntryId",
+  titlePropertyApiName: "schemeEntryId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    issuanceId: str(),
-    amount: dbl(),
-    currencyCode: str(),
-    issuanceTimestamp: ts(),
-    reserveRatio: dbl(),
-    governorApproved: bool(),
-    operatorId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    schemeEntryId: str(),
+    schemeCode: str(),
+    canonicalParentScheme: str(),
+    codebookDigest: str(),
+    revisionLabel: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objWalletCustody = defineObject({
-  apiName: "WalletCustody",
-  displayName: "Wallet Custody Account",
-  pluralDisplayName: "Wallet Custody Accounts",
-  description: "A custody record for an e-money wallet, tracking balance, safeguarding status, and lifecycle state within the EMI actor graph.",
-  primaryKeyPropertyApiName: "walletId",
-  titlePropertyApiName: "walletId",
+export const objEmiConceptNode = defineObject({
+  apiName: "EmiConceptNode",
+  displayName: "EMI Concept Node",
+  pluralDisplayName: "EMI Concept Nodes",
+  description: "Deterministic classification node implementing oac.ContentAddressedArtifact.",
+  primaryKeyPropertyApiName: "conceptNodeId",
+  titlePropertyApiName: "conceptNodeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    walletId: str(),
-    balance: dbl(),
-    safeguardingStatus: str(),
-    openedAt: ts(),
-    isActive: bool(),
-    custodianEntity: str(),
-    issuanceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    conceptNodeId: str(),
+    classificationCode: str(),
+    canonicalLabel: str(),
+    hierarchyDepth: int(),
+    parentConceptCode: str(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objRegulatoryCompliance = defineObject({
-  apiName: "RegulatoryCompliance",
-  displayName: "Regulatory Compliance Checkpoint",
-  pluralDisplayName: "Regulatory Compliance Checkpoints",
-  description: "A compliance checkpoint record produced by the EMIGovernor during the supervised superstep loop, validating jurisdictional requirements.",
-  primaryKeyPropertyApiName: "complianceId",
-  titlePropertyApiName: "complianceId",
+export const objEmiCrosswalkEdge = defineObject({
+  apiName: "EmiCrosswalkEdge",
+  displayName: "EMI Crosswalk Edge",
+  pluralDisplayName: "EMI Crosswalk Edges",
+  description: "Deterministic typed crosswalk link connecting EMI concepts to external registries.",
+  primaryKeyPropertyApiName: "crosswalkEdgeId",
+  titlePropertyApiName: "crosswalkEdgeId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    complianceId: str(),
-    jurisdiction: str(),
-    checklistVersion: str(),
-    passedAt: ts(),
-    isCompliant: bool(),
-    riskScore: dbl(),
-    issuanceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    crosswalkEdgeId: str(),
+    targetSchemeCode: str(),
+    targetConceptCode: str(),
+    mappingRelation: str(),
+    conceptNodeId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objActorPhase = defineObject({
-  apiName: "ActorPhase",
-  displayName: "Actor Phase Transition",
-  pluralDisplayName: "Actor Phase Transitions",
-  description: "A state transition record in the langgraph StateGraph lifecycle, tracking the EMI-LLM actor through supervised supersteps.",
-  primaryKeyPropertyApiName: "phaseId",
-  titlePropertyApiName: "phaseId",
+export const objEmiReceipt = defineObject({
+  apiName: "EmiReceipt",
+  displayName: "EMI Yataverse Receipt",
+  pluralDisplayName: "EMI Yataverse Receipts",
+  description: "Content-addressed CARv2 / B2 persistence receipt for EMI.",
+  primaryKeyPropertyApiName: "receiptId",
+  titlePropertyApiName: "receiptId",
   implementsInterfaces: interfaceMapping,
   properties: {
-    phaseId: str(),
-    phaseName: str(),
-    enteredAt: ts(),
-    completedAt: ts(),
-    interruptCount: int(),
-    checkpointId: str(),
-    complianceId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptId: str(),
+    rootCid: str(),
+    storageBackend: str(),
+    verifiedAt: ts(),
+    schemeEntryId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const objAuditLedgerEntry = defineObject({
-  apiName: "AuditLedgerEntry",
-  displayName: "Audit Ledger Entry",
-  pluralDisplayName: "Audit Ledger Entrys",
-  description: "An immutable append-only entry in the audit ledger, recording every governed action taken by the EMI actor or its governor.",
-  primaryKeyPropertyApiName: "entryId",
-  titlePropertyApiName: "entryId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entryId: str(),
-    actionType: str(),
-    recordedAt: ts(),
-    actorId: str(),
-    governorVerdict: str(),
-    immutable: bool(),
-    phaseId: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objOperatorRegistry = defineObject({
-  apiName: "OperatorRegistry",
-  displayName: "Licensed Operator Registry",
-  pluralDisplayName: "Licensed Operator Registrys",
-  description: "A registry entry for a qualified, licensed operator authorized to fork, deploy, and run the EMI business blueprint.",
-  primaryKeyPropertyApiName: "operatorId",
-  titlePropertyApiName: "operatorId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    operatorId: str(),
-    licenseNumber: str(),
-    registeredAt: ts(),
-    deploymentRegion: str(),
-    isAuthorized: bool(),
-    blueprintVersion: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const linkIssuanceToWallet = defineLink({
-  apiName: "issuanceToWallet",
+export const linkSchemeToConceptNodes = defineLink({
+  apiName: "schemeToConceptNodes",
   one: {
-    object: objEmoneyIssuance,
+    object: objEmiSchemeEntry,
     metadata: {
-      apiName: "issuanceRecords",
-      displayName: "issuanceRecords",
-      pluralDisplayName: "issuanceRecords",
+      apiName: "conceptNodes",
+      displayName: "conceptNodes",
+      pluralDisplayName: "conceptNodes",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWalletCustody,
+    object: objEmiConceptNode,
     metadata: {
-      apiName: "walletAccount",
-      displayName: "walletAccount",
-      pluralDisplayName: "walletAccount",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "issuanceId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkIssuanceToCompliance = defineLink({
-  apiName: "issuanceToCompliance",
+export const linkConceptToCrosswalkEdges = defineLink({
+  apiName: "conceptToCrosswalkEdges",
   one: {
-    object: objEmoneyIssuance,
+    object: objEmiConceptNode,
     metadata: {
-      apiName: "issuanceRecordsViaIssuanceToCompliance",
-      displayName: "issuanceRecordsViaIssuanceToCompliance",
-      pluralDisplayName: "issuanceRecordsViaIssuanceToCompliance",
+      apiName: "crosswalkEdges",
+      displayName: "crosswalkEdges",
+      pluralDisplayName: "crosswalkEdges",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objRegulatoryCompliance,
+    object: objEmiCrosswalkEdge,
     metadata: {
-      apiName: "complianceCheckpoint",
-      displayName: "complianceCheckpoint",
-      pluralDisplayName: "complianceCheckpoint",
+      apiName: "sourceConcept",
+      displayName: "sourceConcept",
+      pluralDisplayName: "sourceConcept",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "issuanceId",
+  manyForeignKeyProperty: "conceptNodeId",
 });
 
-export const linkPhaseToAudit = defineLink({
-  apiName: "phaseToAudit",
+export const linkSchemeToReceipts = defineLink({
+  apiName: "schemeToReceipts",
   one: {
-    object: objActorPhase,
+    object: objEmiSchemeEntry,
     metadata: {
-      apiName: "phaseTransitions",
-      displayName: "phaseTransitions",
-      pluralDisplayName: "phaseTransitions",
+      apiName: "persistenceReceipts",
+      displayName: "persistenceReceipts",
+      pluralDisplayName: "persistenceReceipts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objAuditLedgerEntry,
+    object: objEmiReceipt,
     metadata: {
-      apiName: "auditEntry",
-      displayName: "auditEntry",
-      pluralDisplayName: "auditEntry",
+      apiName: "schemeEntry",
+      displayName: "schemeEntry",
+      pluralDisplayName: "schemeEntry",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "phaseId",
+  manyForeignKeyProperty: "schemeEntryId",
 });
 
-export const linkOperatorToIssuance = defineLink({
-  apiName: "operatorToIssuance",
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "emiToRepositoryAnchor",
   one: {
-    object: objOperatorRegistry,
+    object: extRepositoryAnchor as unknown as ObjectType,
     metadata: {
-      apiName: "operatorRecords",
-      displayName: "operatorRecords",
-      pluralDisplayName: "operatorRecords",
+      apiName: "emiGovernedRecords",
+      displayName: "emiGovernedRecords",
+      pluralDisplayName: "emiGovernedRecords",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objEmoneyIssuance,
+    object: objEmiSchemeEntry,
     metadata: {
-      apiName: "issuanceEvent",
-      displayName: "issuanceEvent",
-      pluralDisplayName: "issuanceEvent",
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "operatorId",
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const linkComplianceToPhase = defineLink({
-  apiName: "complianceToPhase",
+export const linkToCanonicalParent = defineLink({
+  apiName: "emiToCanonicalParent",
   one: {
-    object: objRegulatoryCompliance,
+    object: extCanonicalParent as unknown as ObjectType,
     metadata: {
-      apiName: "complianceRecords",
-      displayName: "complianceRecords",
-      pluralDisplayName: "complianceRecords",
+      apiName: "emiSchemeItems",
+      displayName: "emiSchemeItems",
+      pluralDisplayName: "emiSchemeItems",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objActorPhase,
+    object: objEmiSchemeEntry,
     metadata: {
-      apiName: "phaseTransition",
-      displayName: "phaseTransition",
-      pluralDisplayName: "phaseTransition",
+      apiName: "canonicalScheme",
+      displayName: "canonicalScheme",
+      pluralDisplayName: "canonicalScheme",
       visibility: "NORMAL",
     },
   },
-  manyForeignKeyProperty: "complianceId",
+  manyForeignKeyProperty: "canonicalTargetId",
 });
 
-export const actionIssueEMoney = defineCreateObjectAction({
-  objectType: objEmoneyIssuance,
-  apiName: "issue-e-money",
-  displayName: "Issue E-Money",
-  description: "Initiate a new e-money issuance event through the EMI-LLM actor pipeline, subject to EMIGovernor approval and reserve ratio validation.",
+export const actionConfirmTaxonomyScheme = defineCreateObjectAction({
+  objectType: objEmiSchemeEntry,
+  apiName: "confirm-taxonomy-scheme",
+  displayName: "Confirm Taxonomy Scheme",
+  description: "Confirm EMI scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.",
   status: "active",
   parameterConfiguration: {
-    issuanceId: reqStr(),
-    amount: reqDbl(),
-    currencyCode: reqStr(),
-    issuanceTimestamp: reqTs(),
+    schemeEntryId: reqStr(),
+    schemeCode: reqStr(),
+    canonicalParentScheme: reqStr(),
+    codebookDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -363,17 +363,17 @@ export const actionIssueEMoney = defineCreateObjectAction({
   },
 });
 
-export const actionOpenWalletCustody = defineCreateObjectAction({
-  objectType: objWalletCustody,
-  apiName: "open-wallet-custody",
-  displayName: "Open Wallet Custody",
-  description: "Create a new e-money wallet custody account with safeguarding classification and assign it to a licensed custodian entity.",
+export const actionRegisterConceptNode = defineCreateObjectAction({
+  objectType: objEmiConceptNode,
+  apiName: "register-concept-node",
+  displayName: "Register Concept Node",
+  description: "Deterministically register a EMI concept node from the official codebook.",
   status: "active",
   parameterConfiguration: {
-    walletId: reqStr(),
-    balance: reqDbl(),
-    safeguardingStatus: reqStr(),
-    openedAt: reqTs(),
+    conceptNodeId: reqStr(),
+    classificationCode: reqStr(),
+    canonicalLabel: reqStr(),
+    hierarchyDepth: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -382,74 +382,17 @@ export const actionOpenWalletCustody = defineCreateObjectAction({
   },
 });
 
-export const actionRunComplianceCheck = defineCreateObjectAction({
-  objectType: objRegulatoryCompliance,
-  apiName: "run-compliance-check",
-  displayName: "Run Compliance Check",
-  description: "Execute a jurisdictional compliance checkpoint using the LLM advisor to draft and validate the evidence checklist.",
+export const actionRecordCrosswalkEdge = defineCreateObjectAction({
+  objectType: objEmiCrosswalkEdge,
+  apiName: "record-crosswalk-edge",
+  displayName: "Record Crosswalk Edge",
+  description: "Record a verified crosswalk edge from EMI.",
   status: "active",
   parameterConfiguration: {
-    complianceId: reqStr(),
-    jurisdiction: reqStr(),
-    checklistVersion: reqStr(),
-    passedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAdvanceActorPhase = defineCreateObjectAction({
-  objectType: objActorPhase,
-  apiName: "advance-actor-phase",
-  displayName: "Advance Actor Phase",
-  description: "Transition the langgraph StateGraph actor to the next supervised superstep, creating an in-memory checkpoint for recovery.",
-  status: "active",
-  parameterConfiguration: {
-    phaseId: reqStr(),
-    phaseName: reqStr(),
-    enteredAt: reqTs(),
-    completedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionAppendAuditEntry = defineCreateObjectAction({
-  objectType: objAuditLedgerEntry,
-  apiName: "append-audit-entry",
-  displayName: "Append Audit Entry",
-  description: "Record an immutable append-only entry in the audit ledger capturing the governed action, actor identity, and governor verdict.",
-  status: "active",
-  parameterConfiguration: {
-    entryId: reqStr(),
-    actionType: reqStr(),
-    recordedAt: reqTs(),
-    actorId: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionRegisterOperator = defineCreateObjectAction({
-  objectType: objOperatorRegistry,
-  apiName: "register-operator",
-  displayName: "Register Operator",
-  description: "Register a qualified, licensed operator in the registry to authorize them to fork, deploy, and run the EMI business blueprint.",
-  status: "active",
-  parameterConfiguration: {
-    operatorId: reqStr(),
-    licenseNumber: reqStr(),
-    registeredAt: reqTs(),
-    deploymentRegion: reqStr(),
+    crosswalkEdgeId: reqStr(),
+    targetSchemeCode: reqStr(),
+    targetConceptCode: reqStr(),
+    mappingRelation: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

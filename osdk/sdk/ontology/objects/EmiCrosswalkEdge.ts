@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EmoneyIssuance } from './EmoneyIssuance.js';
-import type { ActorPhase } from './ActorPhase.js';
+import type { EmiConceptNode } from './EmiConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatoryCompliance {
+export namespace EmiCrosswalkEdge {
   export type PropertyKeys =
-    | 'checklistVersion'
-    | 'complianceId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompliant'
-    | 'issuanceId'
-    | 'jurisdiction'
-    | 'passedAt'
-    | 'riskScore'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly complianceCheckpoint: $SingleLinkAccessor<EmoneyIssuance>;
-    readonly complianceRecords: ActorPhase.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<EmiConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecklistVersion'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checklistVersion: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly complianceId: $PropType['string'];
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace RegulatoryCompliance {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompliant'
+     *   display name: 'MappingRelation'
      */
-    readonly isCompliant: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuanceId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuanceId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Jurisdiction'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly jurisdiction: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PassedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly passedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskScore'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly riskScore: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace RegulatoryCompliance {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatoryCompliance, RegulatoryCompliance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<EmiCrosswalkEdge, EmiCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryCompliance.Props = keyof RegulatoryCompliance.Props,
-  > = $Osdk.Instance<RegulatoryCompliance, OPTIONS, K>;
+    K extends keyof EmiCrosswalkEdge.Props = keyof EmiCrosswalkEdge.Props,
+  > = $Osdk.Instance<EmiCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatoryCompliance.Props = keyof RegulatoryCompliance.Props,
+    K extends keyof EmiCrosswalkEdge.Props = keyof EmiCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatoryCompliance extends $ObjectTypeDefinition {
+export interface EmiCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatoryCompliance';
-  primaryKeyApiName: 'complianceId';
+  apiName: 'EmiCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatoryCompliance.ObjectSet;
-    props: RegulatoryCompliance.Props;
-    linksType: RegulatoryCompliance.Links;
-    strictProps: RegulatoryCompliance.StrictProps;
-    requiredProps: 'complianceId';
-    apiName: 'RegulatoryCompliance';
-    description: 'A compliance checkpoint record produced by the EMIGovernor during the supervised superstep loop, validating jurisdictional requirements.';
-    displayName: 'Regulatory Compliance Checkpoint';
+    objectSet: EmiCrosswalkEdge.ObjectSet;
+    props: EmiCrosswalkEdge.Props;
+    linksType: EmiCrosswalkEdge.Links;
+    strictProps: EmiCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'EmiCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting EMI concepts to external registries.';
+    displayName: 'EMI Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,42 @@ export interface RegulatoryCompliance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      complianceCheckpoint: $ObjectMetadata.Link<EmoneyIssuance, false>;
-      complianceRecords: $ObjectMetadata.Link<ActorPhase, true>;
+      sourceConcept: $ObjectMetadata.Link<EmiConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'complianceId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecklistVersion'
+       *   display name: 'CanonicalTargetId'
        */
-      checklistVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceId'
+       *   display name: 'ConceptNodeId'
        */
-      complianceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface RegulatoryCompliance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompliant'
+       *   display name: 'MappingRelation'
        */
-      isCompliant: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuanceId'
+       *   display name: 'OntologyVerificationState'
        */
-      issuanceId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Jurisdiction'
+       *   display name: 'RepositoryAnchorId'
        */
-      jurisdiction: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PassedAt'
+       *   display name: 'TargetConceptCode'
        */
-      passedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskScore'
+       *   display name: 'TargetSchemeCode'
        */
-      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface RegulatoryCompliance extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatoryCompliance';
+    rid: 'ri.EmiCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'complianceId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatoryCompliance = {
+export const EmiCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegulatoryCompliance',
+  apiName: 'EmiCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'complianceId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatoryCompliance',
+    rid: 'ri.EmiCrosswalkEdge',
   },
-} satisfies RegulatoryCompliance & { internalDoNotUseMetadata: { rid: string } } as RegulatoryCompliance;
+} satisfies EmiCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as EmiCrosswalkEdge;

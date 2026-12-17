@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WalletCustody } from './WalletCustody.js';
-import type { RegulatoryCompliance } from './RegulatoryCompliance.js';
-import type { OperatorRegistry } from './OperatorRegistry.js';
+import type { EmiSchemeEntry } from './EmiSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace EmoneyIssuance {
+export namespace EmiReceipt {
   export type PropertyKeys =
-    | 'amount'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currencyCode'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'issuanceId'
-    | 'issuanceTimestamp'
-    | 'operatorId'
-    | 'reserveRatio'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly issuanceEvent: $SingleLinkAccessor<OperatorRegistry>;
-    readonly issuanceRecords: WalletCustody.ObjectSet;
-    readonly issuanceRecordsViaIssuanceToCompliance: RegulatoryCompliance.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<EmiSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Amount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amount: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrencyCode'
-     */
-    readonly currencyCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace EmoneyIssuance {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuanceId'
+     *   display name: 'ReceiptId'
      */
-    readonly issuanceId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'IssuanceTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly issuanceTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OperatorId'
+     *   display name: 'RootCid'
      */
-    readonly operatorId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReserveRatio'
+     *   display name: 'SchemeEntryId'
      */
-    readonly reserveRatio: $PropType['double'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace EmoneyIssuance {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<EmoneyIssuance, EmoneyIssuance.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<EmiReceipt, EmiReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmoneyIssuance.Props = keyof EmoneyIssuance.Props,
-  > = $Osdk.Instance<EmoneyIssuance, OPTIONS, K>;
+    K extends keyof EmiReceipt.Props = keyof EmiReceipt.Props,
+  > = $Osdk.Instance<EmiReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof EmoneyIssuance.Props = keyof EmoneyIssuance.Props,
+    K extends keyof EmiReceipt.Props = keyof EmiReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface EmoneyIssuance extends $ObjectTypeDefinition {
+export interface EmiReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'EmoneyIssuance';
-  primaryKeyApiName: 'issuanceId';
+  apiName: 'EmiReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: EmoneyIssuance.ObjectSet;
-    props: EmoneyIssuance.Props;
-    linksType: EmoneyIssuance.Links;
-    strictProps: EmoneyIssuance.StrictProps;
-    requiredProps: 'issuanceId';
-    apiName: 'EmoneyIssuance';
-    description: 'A single e-money issuance event tracked through the EMI-LLM actor pipeline, representing the creation of digital monetary units backed by fiat reserves.';
-    displayName: 'E-Money Issuance Record';
+    objectSet: EmiReceipt.ObjectSet;
+    props: EmiReceipt.Props;
+    linksType: EmiReceipt.Links;
+    strictProps: EmiReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'EmiReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for EMI.';
+    displayName: 'EMI Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,38 +160,30 @@ export interface EmoneyIssuance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      issuanceEvent: $ObjectMetadata.Link<OperatorRegistry, false>;
-      issuanceRecords: $ObjectMetadata.Link<WalletCustody, true>;
-      issuanceRecordsViaIssuanceToCompliance: $ObjectMetadata.Link<RegulatoryCompliance, true>;
+      schemeEntry: $ObjectMetadata.Link<EmiSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'issuanceId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Amount'
+       *   display name: 'CanonicalTargetId'
        */
-      amount: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrencyCode'
-       */
-      currencyCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface EmoneyIssuance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuanceId'
+       *   display name: 'ReceiptId'
        */
-      issuanceId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuanceTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      issuanceTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperatorId'
+       *   display name: 'RootCid'
        */
-      operatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReserveRatio'
+       *   display name: 'SchemeEntryId'
        */
-      reserveRatio: $PropertyDef<'double', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface EmoneyIssuance extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.EmoneyIssuance';
+    rid: 'ri.EmiReceipt';
     status: 'ACTIVE';
-    titleProperty: 'issuanceId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const EmoneyIssuance = {
+export const EmiReceipt = {
   type: 'object',
-  apiName: 'EmoneyIssuance',
+  apiName: 'EmiReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'issuanceId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.EmoneyIssuance',
+    rid: 'ri.EmiReceipt',
   },
-} satisfies EmoneyIssuance & { internalDoNotUseMetadata: { rid: string } } as EmoneyIssuance;
+} satisfies EmiReceipt & { internalDoNotUseMetadata: { rid: string } } as EmiReceipt;
