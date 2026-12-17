@@ -1,46 +1,34 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-emi-v1",
   "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiEmi",
-  "ontologySha256": "69d6f14fa3b85e8d09afdb4f4a341c634a389908d80c62d1fe0aa56da18406df",
-  "ontologyMetadataSha256": "8fac7ab234e694854ecdeb48fbd08e2d7ffd9e6b7112720941af2195433361e5",
-  "sdkTreeSha256": "00f7e9cdb16949cf5550be0a85171c412c5fa492e51741d450875a5b6aacee03",
-  "fileCount": 20,
+  "ontologySha256": "7455f2db4f87b2d78c3442b32c4c385f3a329dd30664e4134f22f2ea6a811cd0",
+  "ontologyMetadataSha256": "f4b81254c72455903ede1826c6e0f79cd7f3240f3ace1c7db54dc9415fb124ef",
+  "sdkTreeSha256": "1214daaf72ec60fbdc7643b1e83f39d9d9c0ba1b9985cb46f9691fe8bb4f1038",
+  "fileCount": 17,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
-      "sha256": "13b90f29b981d0b734cebd17859c10706f2b5861c93e753b833cfdda49dc4959"
+      "sha256": "8458e4826230dc977332504bdfb2ec441cb31435eb91e259ea5fed23101632f8"
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "77747528c75942e8265e0381fe02abd5a52922c3c5bb819ff1569f7a54aa87dc"
+      "sha256": "c383dc3833dace9a10a60d9482751248ef687ed4e910ae7d607d2e1c73b4ec6a"
     },
     {
       "path": "sdk/ontology/actions.ts",
-      "sha256": "46d038edfa93ab2b99ccaca00e8d2898e3567a0ab15720d3ef7f77e61260de61"
+      "sha256": "086a4b07bcb80a462cb8cf34ac93f890d7179780e6a469707329754b1a516aef"
     },
     {
-      "path": "sdk/ontology/actions/advanceActorPhase.ts",
-      "sha256": "e7497ea4c0d3e97b125cccfd5d140074487a1f518ac5e8437c0caa87366df586"
+      "path": "sdk/ontology/actions/confirmTaxonomyScheme.ts",
+      "sha256": "a9d3969f4985599c0a0cf77e9b6969d43872792e11c5264c9ce2fc906a2a9462"
     },
     {
-      "path": "sdk/ontology/actions/appendAuditEntry.ts",
-      "sha256": "ab3bca55019c62983f4bbc6929803a7a71e3cb8ad75f260cf11aec4211caf45a"
+      "path": "sdk/ontology/actions/recordCrosswalkEdge.ts",
+      "sha256": "974063be19130319f9cfeb9f6e7d805c030335d17580923eedef8881d8b5baf7"
     },
     {
-      "path": "sdk/ontology/actions/issueEMoney.ts",
-      "sha256": "83497b7f8fafc9853fa9153d0c8b1e08365c22e731ec2a580d2a6477be833e84"
-    },
-    {
-      "path": "sdk/ontology/actions/openWalletCustody.ts",
-      "sha256": "705b239ebd4017455feed6ed0b4243dcacf15a435922d3799ce300e3404e2df3"
-    },
-    {
-      "path": "sdk/ontology/actions/registerOperator.ts",
-      "sha256": "8ba12d5d1251d22de68334d5f3585321ea79a70f0445ff040ebcfbb291225aec"
-    },
-    {
-      "path": "sdk/ontology/actions/runComplianceCheck.ts",
-      "sha256": "1b7dfa72353f37dd69cba27c02d512bf392f8d81b3b5bd44df10e189f02eb5e4"
+      "path": "sdk/ontology/actions/registerConceptNode.ts",
+      "sha256": "e73ee6df770b3acaba1e36224307f87e36fc1ea9d229e12d15038ff4ca07b4ac"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -52,35 +40,35 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "c4f0b7e090e1faaac5845dfa3e8d1ecb6873063cb9d4d22619395965fdc481a9"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "611c84280f051b6b59922d85fe6151734d00af0acbd959c32d6b2af93f03fd6a"
+      "sha256": "5aaacaf3fca12231d9798c7aca887d4661eff8c5714df74f65efecdb1a42ab45"
     },
     {
-      "path": "sdk/ontology/objects/ActorPhase.ts",
-      "sha256": "b2bae6282a07e60d88f9f47e9321b01198265889f6192ec5793d1fcfe12fb7aa"
+      "path": "sdk/ontology/objects/BunruiTaikeiScheme.ts",
+      "sha256": "514e237504d4cbdbfba3345723bd14ccf5ac5a6fa2e73051d31e7704ec5bb08e"
     },
     {
-      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
-      "sha256": "f51f6d0ec2a223068ed22f799395109766aa52f1d57ec9fa83471b3a4810bb13"
+      "path": "sdk/ontology/objects/EmiConceptNode.ts",
+      "sha256": "d298e47273cd09444e52c6319be455a8385a3184b23773632c7c6b534a2c19a5"
     },
     {
-      "path": "sdk/ontology/objects/EmoneyIssuance.ts",
-      "sha256": "6d0338a8e7cc0c0e22d2a87ac73f87e42ef872482acb0cf311695e21300598a5"
+      "path": "sdk/ontology/objects/EmiCrosswalkEdge.ts",
+      "sha256": "cce821ff31d5017b875328604b7de403db8640f27fcfb86b47f04ec8ea12d921"
     },
     {
-      "path": "sdk/ontology/objects/OperatorRegistry.ts",
-      "sha256": "a74a6b3d57bf6c0dac4355a4f2579d0430cbd0ddc77d12d1d926ff5d81a62c81"
+      "path": "sdk/ontology/objects/EmiReceipt.ts",
+      "sha256": "412d96a614f3cc887ef049a34d330b6ff58a0518ebc87d809aad1781f9956717"
     },
     {
-      "path": "sdk/ontology/objects/RegulatoryCompliance.ts",
-      "sha256": "3c12a4c52a687d52bed587ead4d947555595b31bd825f18c5d8a6e0253749d9f"
+      "path": "sdk/ontology/objects/EmiSchemeEntry.ts",
+      "sha256": "2561541370c8007b1c9f075bbf8f5782fde9c3d7be94807dcf9b47145ad9ce0e"
     },
     {
-      "path": "sdk/ontology/objects/WalletCustody.ts",
-      "sha256": "6eddb5cd1421b6cb2e0f365a1f65ffd88a9d49ec6b8ed012ff3a6697882c3d63"
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "f67d32ab46c96e08fb734af2f0b067799a15782eaee9c0e3892e57f49d96fcba"
     },
     {
       "path": "sdk/ontology/queries.ts",

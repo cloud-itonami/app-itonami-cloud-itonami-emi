@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
-import type { RegulatoryCompliance } from './RegulatoryCompliance.js';
+import type { EmiConceptNode } from './EmiConceptNode.js';
+import type { EmiReceipt } from './EmiReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ActorPhase {
+export namespace EmiSchemeEntry {
   export type PropertyKeys =
-    | 'checkpointId'
-    | 'completedAt'
-    | 'complianceId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enteredAt'
     | 'executionMode'
     | 'governanceStatus'
-    | 'interruptCount'
-    | 'phaseId'
-    | 'phaseName'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phaseTransition: $SingleLinkAccessor<RegulatoryCompliance>;
-    readonly phaseTransitions: AuditLedgerEntry.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: EmiConceptNode.ObjectSet;
+    readonly persistenceReceipts: EmiReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CheckpointId'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly checkpointId: $PropType['string'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ComplianceId'
+     *   display name: 'CodebookDigest'
      */
-    readonly complianceId: $PropType['string'] | undefined;
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,12 +76,6 @@ export namespace ActorPhase {
     /**
      *   property status: active
      *
-     *   display name: 'EnteredAt'
-     */
-    readonly enteredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -89,21 +88,33 @@ export namespace ActorPhase {
     /**
      *   property status: active
      *
-     *   display name: 'InterruptCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly interruptCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'RevisionLabel'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeCode'
+     */
+    readonly schemeCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -119,35 +130,35 @@ export namespace ActorPhase {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ActorPhase, ActorPhase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<EmiSchemeEntry, EmiSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorPhase.Props = keyof ActorPhase.Props,
-  > = $Osdk.Instance<ActorPhase, OPTIONS, K>;
+    K extends keyof EmiSchemeEntry.Props = keyof EmiSchemeEntry.Props,
+  > = $Osdk.Instance<EmiSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ActorPhase.Props = keyof ActorPhase.Props,
+    K extends keyof EmiSchemeEntry.Props = keyof EmiSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ActorPhase extends $ObjectTypeDefinition {
+export interface EmiSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ActorPhase';
-  primaryKeyApiName: 'phaseId';
+  apiName: 'EmiSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ActorPhase.ObjectSet;
-    props: ActorPhase.Props;
-    linksType: ActorPhase.Links;
-    strictProps: ActorPhase.StrictProps;
-    requiredProps: 'phaseId';
-    apiName: 'ActorPhase';
-    description: 'A state transition record in the langgraph StateGraph lifecycle, tracking the EMI-LLM actor through supervised supersteps.';
-    displayName: 'Actor Phase Transition';
+    objectSet: EmiSchemeEntry.ObjectSet;
+    props: EmiSchemeEntry.Props;
+    linksType: EmiSchemeEntry.Links;
+    strictProps: EmiSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'EmiSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (EMI).';
+    displayName: 'EMI Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +166,39 @@ export interface ActorPhase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phaseTransition: $ObjectMetadata.Link<RegulatoryCompliance, false>;
-      phaseTransitions: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<EmiConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<EmiReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'phaseId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CheckpointId'
+       *   display name: 'CanonicalParentScheme'
        */
-      checkpointId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ComplianceId'
+       *   display name: 'CodebookDigest'
        */
-      complianceId: $PropertyDef<'string', 'nullable', 'single'>;
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,12 +214,6 @@ export interface ActorPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnteredAt'
-       */
-      enteredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -219,21 +226,33 @@ export interface ActorPhase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InterruptCount'
+       *   display name: 'OntologyVerificationState'
        */
-      interruptCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'RevisionLabel'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeCode'
+       */
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +266,21 @@ export interface ActorPhase extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ActorPhase';
+    rid: 'ri.EmiSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'phaseId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ActorPhase = {
+export const EmiSchemeEntry = {
   type: 'object',
-  apiName: 'ActorPhase',
+  apiName: 'EmiSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'phaseId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ActorPhase',
+    rid: 'ri.EmiSchemeEntry',
   },
-} satisfies ActorPhase & { internalDoNotUseMetadata: { rid: string } } as ActorPhase;
+} satisfies EmiSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as EmiSchemeEntry;
